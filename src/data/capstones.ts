@@ -1,0 +1,87 @@
+import type { CapstoneProject } from './types';
+
+export const CAPSTONES: CapstoneProject[] = [
+  {
+    id: 'cap-01',
+    title: 'Capstone 1: sunbeam.lab Full AD Forest',
+    description:
+      'Build a production-grade 2-DC, 2-site Active Directory forest for sunbeam.lab end-to-end. Include full GPO baseline, DFS namespace with replication, DHCP failover, and DNS with scavenging enabled.',
+    requiredModules: ['mod-01', 'mod-02', 'mod-03', 'mod-04', 'mod-05'],
+    deliverables: [
+      '2 DCs (DC1 in Site-Mumbai, DC2 in Site-Delhi) with AD Sites & Services configured',
+      'Full GPO baseline (CIS-based) applied via GPMC with screenshots',
+      'DFS Namespace \\\\sunbeam.lab\\shared with 2 targets and replication verified',
+      'DHCP Failover between two DHCP servers in Load Balance mode',
+      'DNS with conditional forwarders, aging/scavenging enabled',
+      'Network diagram (draw.io or Visio) of the complete environment',
+      'Documentation pushed to GitHub with all PowerShell scripts used',
+    ],
+    estimatedHours: 20,
+    xpReward: 1500,
+  },
+  {
+    id: 'cap-02',
+    title: 'Capstone 2: Public PowerShell Admin Toolkit',
+    description:
+      'Build and publish a production-quality GitHub repository of 20+ PowerShell admin scripts. Each script must have proper documentation, error handling, and real-world utility.',
+    requiredModules: ['mod-07', 'mod-08', 'mod-09'],
+    deliverables: [
+      'New-BulkADUsers.ps1 — creates users from CSV with validation',
+      'Get-StaleAccounts.ps1 — finds and optionally disables stale users/computers',
+      'Get-ADGroupReport.ps1 — full group membership tree export to CSV',
+      'Test-ServerConnectivity.ps1 — pings and tests WinRM/RDP for a list of servers',
+      'Get-DiskSpaceReport.ps1 — disk usage with color-coded warnings',
+      'Get-PasswordExpiryReport.ps1 — users whose passwords expire in N days',
+      'Search-SecurityEvent.ps1 — queries Security log for logon/lockout events',
+      'Get-NTFSPermissionReport.ps1 — audits share NTFS permissions to CSV',
+      'Sync-ADGroupFromCSV.ps1 — syncs group membership from HR data',
+      'Get-LockedOutUsers.ps1 — finds all locked accounts and source DC',
+      '10 additional scripts of your choice covering administration tasks',
+      'README with usage examples for every script',
+    ],
+    estimatedHours: 25,
+    xpReward: 2000,
+  },
+  {
+    id: 'cap-03',
+    title: 'Capstone 3: Hybrid Identity Lab',
+    description:
+      'Build a complete hybrid identity environment: on-prem AD synced to Microsoft Entra ID using Entra Connect, with Conditional Access policies, MFA enforcement, and at least one Intune-enrolled endpoint.',
+    requiredModules: ['mod-16', 'mod-17', 'mod-18'],
+    deliverables: [
+      'Entra ID Connect in PHS mode syncing sunbeam.lab users to M365 tenant',
+      'Conditional Access policy: require MFA for all users, require compliant device for admins',
+      'SSPR with writeback configured and tested',
+      'At least 1 Windows 11 VM enrolled in Intune with compliance policy applied',
+      'Intune configuration profile deployed (replace at least 3 GPO settings)',
+      'Hybrid Entra Join configured for domain-joined machines',
+      'Architecture diagram showing the complete hybrid identity flow',
+      'Troubleshooting runbook for top 5 hybrid identity issues',
+    ],
+    estimatedHours: 20,
+    xpReward: 2000,
+  },
+  {
+    id: 'cap-04',
+    title: 'Capstone 4: Troubleshooting Playbook',
+    description:
+      'Document 10 real incident scenarios from your lab — intentionally break things and document the diagnosis and fix with screenshots, commands, and Event IDs.',
+    requiredModules: ['mod-02', 'mod-03', 'mod-04', 'mod-10', 'mod-11'],
+    deliverables: [
+      'Scenario 1: AD replication failure (force a USN rollback or replication error)',
+      'Scenario 2: GPO not applying (security filtering misconfiguration)',
+      'Scenario 3: DNS resolution failure (missing SRV records)',
+      'Scenario 4: DHCP scope exhaustion',
+      'Scenario 5: DFS replication conflict resolution',
+      'Scenario 6: Hyper-V VM stuck in Saved state after host crash',
+      'Scenario 7: Cluster node eviction and re-join',
+      'Scenario 8: Certificate expired — HTTPS/authentication failure',
+      'Scenario 9: Account lockout source investigation',
+      'Scenario 10: Entra ID Connect sync errors',
+      'Each scenario: 500+ word write-up with screenshots, Event IDs, resolution commands',
+      'Published to GitHub as a structured Markdown documentation site',
+    ],
+    estimatedHours: 30,
+    xpReward: 2500,
+  },
+];

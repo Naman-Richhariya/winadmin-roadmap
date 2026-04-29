@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0A0E27;
+  --color-navy-900: #0D1235;
+  --color-navy-800: #111840;
+  --color-navy-700: #1a2355;
+  --color-navy-600: #243070;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* React Flow custom styles */
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.7);
+}
+
+/* Pulse animation for in-progress nodes */
+@keyframes pulse-blue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
+}
+
+.node-in-progress {
+  animation: pulse-blue 2s infinite;
+}
+
+/* Badge shine animation */
+@keyframes badge-shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.badge-shine {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: badge-shine 3s linear infinite;
+}
+
+/* Prose styles for markdown */
+.prose-dark {
+  color: #d1d5db;
+}
+
+.prose-dark h1, .prose-dark h2, .prose-dark h3 {
+  color: #f9fafb;
+}
+
+.prose-dark code {
+  background: rgba(59, 130, 246, 0.1);
+  color: #93c5fd;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.prose-dark pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose-dark a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.prose-dark blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 1rem;
+  color: #9ca3af;
+}
+
+/* Streak calendar */
+.streak-day {
+  transition: transform 0.1s ease;
+}
+.streak-day:hover {
+  transform: scale(1.2);
+}
